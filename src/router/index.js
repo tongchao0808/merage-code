@@ -26,234 +26,247 @@ import Layout from '@/layout'
 
 // 公共路由
 export const constantRoutes = [
-  {
-    path: '/redirect',
-    component: Layout,
-    hidden: true,
-    children: [
-      {
-        path: '/redirect/:path(.*)',
-        component: () => import('@/views/redirect/index.vue')
-      }
-    ]
-  },
-  {
-    path: '/login',
-    component: () => import('@/views/login'),
-    hidden: true
-  },
-  {
-    path: '/sso',
-    component: () => import('@/views/sso/index.vue'),
-    hidden: true
-  },
-  {
-    path: '/register',
-    component: () => import('@/views/register'),
-    hidden: true
-  },
-  {
-    path: "/:pathMatch(.*)*",
-    component: () => import('@/views/error/404'),
-    hidden: true
-  },
-  {
-    path: '/401',
-    component: () => import('@/views/error/401'),
-    hidden: true
-  },
-//   {
-//     path: '',
-//     component: Layout,
-//     redirect: '/index',
-//     children: [
-//       {
-//         path: '/index',
-//         component: () => import('@/views/index'),
-//         name: 'Index',
-//         meta: { title: '首页', icon: 'dashboard', affix: true }
-//       }
-//     ]
-//   },
-  {
-    path: '',
-    redirect: '/dataAccess',
-  },
-  {
-    path: '/index',
-    redirect: '/dataAccess',
-  },
-  {
-    path: '/user',
-    component: Layout,
-    hidden: true,
-    redirect: 'noredirect',
-    children: [
-      {
-        path: 'profile/:activeTab?',
-        component: () => import('@/views/system/user/profile/index'),
-        name: 'Profile',
-        meta: { title: '个人中心', icon: 'user' }
-      }
-    ]
-  },
-//   {
-//     path: '/dataAccess',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/dataAccess/index'),
-//         name: 'DataAccess',
-//         meta: { title: '数据集接入', icon: 'upload' }
-//       }
-//     ]
-//   },
-//   {
-//     path: '/dataExploration',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/dataExploration/index'),
-//         name: 'DataExploration',
-//         meta: { title: '数据探查', icon: 'search' }
-//       }
-//     ]
-//   },
-//   {
-//     path: '/dataPreprocessing',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/dataPreprocessing/index'),
-//         name: 'DataPreprocessing',
-//         meta: { title: '数据预处理', icon: 'edit' }
-//       }
-//     ]
-//   },
-//   {
-//     path: '/modelTraining',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/modelTraining/index'),
-//         name: 'ModelTraining',
-//         meta: { title: '模型训练', icon: 'cpu' }
-//       }
-//     ]
-//   },
-//   {
-//     path: '/modelEvaluation',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/modelEvaluation/index'),
-//         name: 'ModelEvaluation',
-//         meta: { title: '模型评估', icon: 'data-analysis' }
-//       }
-//     ]
-//   },
-//   {
-//     path: '/prediction',
-//     component: Layout,
-//     children: [
-//       {
-//         path: '',
-//         component: () => import('@/views/prediction/index'),
-//         name: 'Prediction',
-//         meta: { title: '预测', icon: 'aim' }
-//       }
-//     ]
-//   }
+    {
+        path: '/redirect',
+        component: Layout,
+        hidden: true,
+        children: [
+            {
+                path: '/redirect/:path(.*)',
+                component: () => import('@/views/redirect/index.vue')
+            }
+        ]
+    },
+    {
+        path: '/login',
+        component: () => import('@/views/login'),
+        hidden: true
+    },
+    {
+        path: '/sso',
+        component: () => import('@/views/sso/index.vue'),
+        hidden: true
+    },
+    {
+        path: '/register',
+        component: () => import('@/views/register'),
+        hidden: true
+    },
+    {
+        path: "/:pathMatch(.*)*",
+        component: () => import('@/views/error/404'),
+        hidden: true
+    },
+    {
+        path: '/401',
+        component: () => import('@/views/error/401'),
+        hidden: true
+    },
+    //   {
+    //     path: '',
+    //     component: Layout,
+    //     redirect: '/index',
+    //     children: [
+    //       {
+    //         path: '/index',
+    //         component: () => import('@/views/index'),
+    //         name: 'Index',
+    //         meta: { title: '首页', icon: 'dashboard', affix: true }
+    //       }
+    //     ]
+    //   },
+    {
+        path: '',
+        redirect: '/dataAccess',
+    },
+    {
+        path: '/index',
+        redirect: '/dataAccess',
+    },
+    {
+        path: '/user',
+        component: Layout,
+        hidden: true,
+        redirect: 'noredirect',
+        children: [
+            {
+                path: 'profile/:activeTab?',
+                component: () => import('@/views/system/user/profile/index'),
+                name: 'Profile',
+                meta: { title: '个人中心', icon: 'user' }
+            }
+        ]
+    },
+    {
+        path: '/dataPipeline',
+        component: Layout, // 假设使用了后台Layout
+        hidden: false,
+        children: [
+            {
+                path: 'index',
+                component: () => import('@/views/dataPipeline/index'),
+                name: 'dataPipeline',
+                meta: { title: '数据流水线', icon: 'dashboard' }
+            }
+        ]
+    }
+    //   {
+    //     path: '/dataAccess',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/dataAccess/index'),
+    //         name: 'DataAccess',
+    //         meta: { title: '数据集接入', icon: 'upload' }
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     path: '/dataExploration',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/dataExploration/index'),
+    //         name: 'DataExploration',
+    //         meta: { title: '数据探查', icon: 'search' }
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     path: '/dataPreprocessing',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/dataPreprocessing/index'),
+    //         name: 'DataPreprocessing',
+    //         meta: { title: '数据预处理', icon: 'edit' }
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     path: '/modelTraining',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/modelTraining/index'),
+    //         name: 'ModelTraining',
+    //         meta: { title: '模型训练', icon: 'cpu' }
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     path: '/modelEvaluation',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/modelEvaluation/index'),
+    //         name: 'ModelEvaluation',
+    //         meta: { title: '模型评估', icon: 'data-analysis' }
+    //       }
+    //     ]
+    //   },
+    //   {
+    //     path: '/prediction',
+    //     component: Layout,
+    //     children: [
+    //       {
+    //         path: '',
+    //         component: () => import('@/views/prediction/index'),
+    //         name: 'Prediction',
+    //         meta: { title: '预测', icon: 'aim' }
+    //       }
+    //     ]
+    //   }
 ]
 
 // 动态路由，基于用户权限动态去加载
 export const dynamicRoutes = [
-  {
-    path: '/system/user-auth',
-    component: Layout,
-    hidden: true,
-    permissions: ['system:user:edit'],
-    children: [
-      {
-        path: 'role/:userId',
-        component: () => import('@/views/system/user/authRole'),
-        name: 'AuthRole',
-        meta: { title: '分配角色', activeMenu: '/system/user' }
-      }
-    ]
-  },
-  {
-    path: '/system/role-auth',
-    component: Layout,
-    hidden: true,
-    permissions: ['system:role:edit'],
-    children: [
-      {
-        path: 'user/:roleId(\\d+)',
-        component: () => import('@/views/system/role/authUser'),
-        name: 'AuthUser',
-        meta: { title: '分配用户', activeMenu: '/system/role' }
-      }
-    ]
-  },
-  {
-    path: '/system/dict-data',
-    component: Layout,
-    hidden: true,
-    permissions: ['system:dict:list'],
-    children: [
-      {
-        path: 'index/:dictId(\\d+)',
-        component: () => import('@/views/system/dict/data'),
-        name: 'DictData',
-        meta: { title: '字典数据', activeMenu: '/system/dict' }
-      }
-    ]
-  },
-  {
-    path: '/monitor/job-log',
-    component: Layout,
-    hidden: true,
-    permissions: ['monitor:job:list'],
-    children: [
-      {
-        path: 'index/:jobId(\\d+)',
-        component: () => import('@/views/monitor/job/log'),
-        name: 'JobLog',
-        meta: { title: '调度日志', activeMenu: '/monitor/job' }
-      }
-    ]
-  },
-  {
-    path: '/tool/gen-edit',
-    component: Layout,
-    hidden: true,
-    permissions: ['tool:gen:edit'],
-    children: [
-      {
-        path: 'index/:tableId(\\d+)',
-        component: () => import('@/views/tool/gen/editTable'),
-        name: 'GenEdit',
-        meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
-      }
-    ]
-  }
+    {
+        path: '/system/user-auth',
+        component: Layout,
+        hidden: true,
+        permissions: ['system:user:edit'],
+        children: [
+            {
+                path: 'role/:userId',
+                component: () => import('@/views/system/user/authRole'),
+                name: 'AuthRole',
+                meta: { title: '分配角色', activeMenu: '/system/user' }
+            }
+        ]
+    },
+    {
+        path: '/system/role-auth',
+        component: Layout,
+        hidden: true,
+        permissions: ['system:role:edit'],
+        children: [
+            {
+                path: 'user/:roleId(\\d+)',
+                component: () => import('@/views/system/role/authUser'),
+                name: 'AuthUser',
+                meta: { title: '分配用户', activeMenu: '/system/role' }
+            }
+        ]
+    },
+    {
+        path: '/system/dict-data',
+        component: Layout,
+        hidden: true,
+        permissions: ['system:dict:list'],
+        children: [
+            {
+                path: 'index/:dictId(\\d+)',
+                component: () => import('@/views/system/dict/data'),
+                name: 'DictData',
+                meta: { title: '字典数据', activeMenu: '/system/dict' }
+            }
+        ]
+    },
+    {
+        path: '/monitor/job-log',
+        component: Layout,
+        hidden: true,
+        permissions: ['monitor:job:list'],
+        children: [
+            {
+                path: 'index/:jobId(\\d+)',
+                component: () => import('@/views/monitor/job/log'),
+                name: 'JobLog',
+                meta: { title: '调度日志', activeMenu: '/monitor/job' }
+            }
+        ]
+    },
+    {
+        path: '/tool/gen-edit',
+        component: Layout,
+        hidden: true,
+        permissions: ['tool:gen:edit'],
+        children: [
+            {
+                path: 'index/:tableId(\\d+)',
+                component: () => import('@/views/tool/gen/editTable'),
+                name: 'GenEdit',
+                meta: { title: '修改生成配置', activeMenu: '/tool/gen' }
+            }
+        ]
+    }
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.VITE_APP_PUBLIC_PATH),
-  routes: constantRoutes,
-  scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
-    }
-    return { top: 0 }
-  },
+    history: createWebHistory(import.meta.env.VITE_APP_PUBLIC_PATH),
+    routes: constantRoutes,
+    scrollBehavior (to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition
+        }
+        return { top: 0 }
+    },
 })
 
 export default router

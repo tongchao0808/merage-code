@@ -3,12 +3,14 @@
     <!-- 数据详情容器 -->
     <div class="details-container">
       <!-- 标题 -->
-      <div class="page-title">数据详情 <span v-if="datasetInfo"><{{ datasetInfo.fileName }}></span></div>
+      <div class="page-title">
+        数据详情 <span v-if="datasetInfo"><{{ datasetInfo.fileName }}></span>
+      </div>
 
       <!-- 数据预览组件 -->
       <div v-if="datasetInfo" class="preview-wrapper">
-        <DataPreview 
-          :file-url="datasetInfo.filePath" 
+        <DataPreview
+          :file-url="datasetInfo.filePath"
           :max-height="'calc(100vh - 280px)'"
         />
       </div>
@@ -37,14 +39,14 @@
   </div>
 </template>
 
-<script setup name="DataDetails">
-import { ref, onMounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { ElMessage } from 'element-plus';
-import { Loading } from '@element-plus/icons-vue';
-import { getDatasetInfo, getLatestDataset } from '@/api/machineLearning';
-import DataPreview from '@/components/DataPreview/index.vue';
-import ActionBar from '@/components/ActionBar/index.vue';
+<script setup>
+import { ref, onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { ElMessage } from "element-plus";
+import { Loading } from "@element-plus/icons-vue";
+import { getDatasetInfo, getLatestDataset } from "@/api/machineLearning";
+import DataPreview from "@/components/DataPreview/index.vue";
+import ActionBar from "@/components/ActionBar/index.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -54,6 +56,7 @@ const datasetInfo = ref(null);
 
 // 初始化加载数据
 onMounted(() => {
+  console.log("route", route);
   loadDatasetInfo();
 });
 
@@ -61,7 +64,7 @@ onMounted(() => {
 const loadDatasetInfo = async () => {
   loading.value = true;
   try {
-    const id = route.query.id;
+    const id = route.query.dataId;
     let res;
 
     // 根据是否有id参数决定调用哪个接口
@@ -76,11 +79,11 @@ const loadDatasetInfo = async () => {
     if (res.code === 200 && res.data) {
       datasetInfo.value = res.data;
     } else {
-      throw new Error(res.msg || '获取数据集信息失败');
+      throw new Error(res.msg || "获取数据集信息失败");
     }
   } catch (error) {
-    ElMessage.error(error.message || '加载数据失败');
-    console.error('Load dataset error:', error);
+    ElMessage.error(error.message || "加载数据失败");
+    console.error("Load dataset error:", error);
   } finally {
     loading.value = false;
   }
@@ -90,10 +93,10 @@ const loadDatasetInfo = async () => {
 const handleExplore = () => {
   if (datasetInfo.value) {
     router.push({
-      path: '/dataExploration',
+      path: "/dataExploration",
       query: {
-        dataId: datasetInfo.value.id
-      }
+        dataId: datasetInfo.value.id,
+      },
     });
   }
 };
@@ -108,8 +111,8 @@ const handleExplore = () => {
 
 .details-container {
   border-radius: 12px;
-  border: 1px solid #FFF;
-  background: #FAFAFA;
+  border: 1px solid #fff;
+  background: #fafafa;
   padding: 20px;
   min-height: calc(100vh - 200px);
 }
