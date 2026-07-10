@@ -1,0 +1,10 @@
+<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="60" height="60" rx="30" fill="url(#paint0_linear_122_39212)"/>
+<path d="M22 24C22 24.7956 22.8429 25.5587 24.3431 26.1213C25.8434 26.6839 27.8783 27 30 27C32.1217 27 34.1566 26.6839 35.6569 26.1213C37.1571 25.5587 38 24.7956 38 24M22 24C22 23.2044 22.8429 22.4413 24.3431 21.8787C25.8434 21.3161 27.8783 21 30 21C32.1217 21 34.1566 21.3161 35.6569 21.8787C37.1571 22.4413 38 23.2044 38 24M22 24V30M38 24V30M22 30C22 30.7956 22.8429 31.5587 24.3431 32.1213C25.8434 32.6839 27.8783 33 30 33C32.1217 33 34.1566 32.6839 35.6569 32.1213C37.1571 31.5587 38 30.7956 38 30M22 30V36C22 36.7956 22.8429 37.5587 24.3431 38.1213C25.8434 38.6839 27.8783 39 30 39C32.1217 39 34.1566 38.6839 35.6569 38.1213C37.1571 37.5587 38 36.7956 38 36V30" stroke="white" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="paint0_linear_122_39212" x1="30" y1="0" x2="30" y2="60" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28E6BA" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#28E6BA" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>

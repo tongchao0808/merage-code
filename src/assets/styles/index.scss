@@ -1,0 +1,287 @@
+@use './mixin.scss';
+@use './transition.scss';
+@use './variables.module.scss';
+@use './element-ui.scss';
+@use './sidebar.scss';
+@use './btn.scss';
+@use './ruoyi.scss';
+
+.el-menu.el-menu--popup{
+   background-color:  #4D6DE4 !important;
+}
+
+/* 全局 switch 样式 */
+.el-switch {
+//   --el-switch-off-color: #4D6DE4 !important;
+}
+
+/* 全局 link 按钮样式 */
+// .el-button.is-link {
+//   color: #fff !important;
+  
+//   &:hover {
+//     color: #31BAFF !important;
+//   }
+  
+//   &.is-disabled {
+//     color: rgba(255, 255, 255, 0.5) !important;
+//   }
+// }
+
+body {
+  height: 100%;
+  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+}
+
+label {
+  font-weight: 700;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.no-padding {
+  padding: 0px !important;
+}
+
+.padding-content {
+  padding: 4px 0;
+}
+
+a:focus,
+a:active {
+  outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+div:focus {
+  outline: none;
+}
+
+.fr {
+  float: right;
+}
+
+.fl {
+  float: left;
+}
+
+.pr-5 {
+  padding-right: 5px;
+}
+
+.pl-5 {
+  padding-left: 5px;
+}
+
+.block {
+  display: block;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.inlineBlock {
+  display: block;
+}
+
+.clearfix {
+  &:after {
+    visibility: hidden;
+    display: block;
+    font-size: 0;
+    content: " ";
+    clear: both;
+    height: 0;
+  }
+}
+
+aside {
+  background: #eef1f6;
+  padding: 8px 24px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  display: block;
+  line-height: 32px;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  color: #2c3e50;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  a {
+    color: #337ab7;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(32, 160, 255);
+    }
+  }
+}
+
+//main-container全局样式
+.app-container {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #FFF;
+  background: #FAFAFA;
+  backdrop-filter: blur(8px)
+}
+
+.components-container {
+  margin: 30px 50px;
+  position: relative;
+}
+
+.text-center {
+  text-align: center
+}
+
+.sub-navbar {
+  height: 50px;
+  line-height: 50px;
+  position: relative;
+  width: 100%;
+  text-align: right;
+  padding-right: 20px;
+  transition: 600ms ease position;
+  background: linear-gradient(90deg, rgba(32, 182, 249, 1) 0%, rgba(32, 182, 249, 1) 0%, rgba(33, 120, 241, 1) 100%, rgba(33, 120, 241, 1) 100%);
+
+  .subtitle {
+    font-size: 20px;
+    color: #fff;
+  }
+
+  &.draft {
+    background: #d0d0d0;
+  }
+
+  &.deleted {
+    background: #d0d0d0;
+  }
+}
+
+.link-type,
+.link-type:focus {
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    color: rgba(52, 16, 159, 1);
+  }
+}
+
+.filter-container {
+  padding-bottom: 10px;
+
+  .filter-item {
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 10px;
+  }
+}
+
+/* 自定义表格样式 */
+.el-table {
+ 
+
+  .el-table__header th {
+    border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+    background: #F5F5F5 !important;
+    color: #000 !important;
+  }
+
+  
+}
+
+/* 自定义弹窗样式 */
+
+
+/* 弹窗内分页样式 */
+
+
+
+/* MessageBox 确认框样式 */
+// .el-message-box {
+//   background: #4D6DE4 !important;
+//   border: 1px solid #BDACFF !important;
+  
+//   .el-message-box__header {
+//     .el-message-box__title {
+//       color: #fff !important;
+//     }
+    
+//     .el-message-box__headerbtn {
+//       .el-message-box__close {
+//         color: #fff !important;
+//       }
+//     }
+//   }
+  
+//   .el-message-box__content {
+//     color: #fff !important;
+    
+//     .el-message-box__message {
+//       color: #fff !important;
+//     }
+//   }
+  
+//   .el-message-box__btns {
+//     .el-button {
+//       &.el-button--default {
+//         background: rgba(255, 255, 255, 0.1) !important;
+//         border-color: rgba(255, 255, 255, 0.3) !important;
+//         color: #fff !important;
+        
+//         &:hover {
+//           background: rgba(255, 255, 255, 0.2) !important;
+//         }
+//       }
+      
+//       &.el-button--primary {
+//         background: #8B7FFF !important;
+//         border-color: #8B7FFF !important;
+//         color: #fff !important;
+        
+//         &:hover {
+//           background: #9D93FF !important;
+//         }
+//       }
+//     }
+//   }
+// }
+
+
+
+
+
+
+/* 全局 el-select 样式 */
+
+
+
